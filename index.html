@@ -1,0 +1,167 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrackX Rep Workbooks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1F44;
+    --ink:#12181F;
+    --go:#1B7FD1;
+    --nogo:#D6A016;
+    --oov:#9AA5B1;
+    --paper:#F4F6F8;
+    --card:#FFFFFF;
+    --rule:#DDE3E9;
+    --muted:#5C6B7A;
+    --display:"Barlow Condensed",'Arial Narrow',Helvetica,sans-serif;
+    --body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  .mast{background:var(--navy);color:#fff;padding:44px 24px 40px}
+  .mast-in{max-width:880px;margin:0 auto}
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:#8FB6DE;margin:0 0 10px
+  }
+  .mast h1{
+    font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.02em;
+    font-size:clamp(36px,6vw,58px);line-height:.95;margin:0 0 14px
+  }
+  .mast p{margin:0;max-width:60ch;color:#C9D9EA}
+
+  .wrap{max-width:880px;margin:0 auto;padding:34px 24px 80px}
+
+  a.card{
+    display:block;text-decoration:none;color:inherit;background:var(--card);
+    border:1px solid var(--rule);border-radius:10px;padding:24px 26px;margin-bottom:16px;
+    transition:border-color .15s, transform .15s
+  }
+  a.card:hover{border-color:var(--navy);transform:translateY(-1px)}
+  a.card:focus-visible{outline:2px solid var(--go);outline-offset:3px}
+  .card-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .card h2{
+    font-family:var(--display);text-transform:uppercase;font-weight:700;letter-spacing:.015em;
+    font-size:31px;line-height:1;margin:0
+  }
+  .count{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)
+  }
+  .card p{margin:10px 0 0;color:var(--muted);max-width:62ch}
+  .progress{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:16px}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
+  .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .dot.go{background:var(--go)}
+  .dot.review{background:var(--nogo)}
+  .dot.oov{background:var(--oov)}
+  .chip b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+  .open{
+    margin-left:auto;font-family:var(--body);font-size:13px;font-weight:600;color:var(--navy)
+  }
+  .bar{height:5px;border-radius:99px;background:var(--oov);overflow:hidden;display:flex;margin-top:14px}
+  .bar span{display:block;height:100%}
+  .bar .b-go{background:var(--go)}
+  .bar .b-rev{background:var(--nogo)}
+
+  .note{
+    background:#fff;border:1px solid var(--rule);border-radius:10px;padding:22px 26px;margin-top:26px
+  }
+  .note h3{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 12px;font-weight:600
+  }
+  .note ul{margin:0;padding-left:19px;color:var(--muted)}
+  .note li{margin-bottom:7px}
+  .note li:last-child{margin-bottom:0}
+  .note strong{color:var(--ink);font-weight:600}
+
+  footer{max-width:880px;margin:0 auto;padding:0 24px 60px;color:var(--muted);font-size:12.5px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (max-width:560px){.open{margin-left:0;width:100%}}
+</style>
+
+<header class="mast">
+  <div class="mast-in">
+    <p class="eyebrow">TrackX Field Training</p>
+    <h1>Rep Workbooks</h1>
+    <p>Answer first, compare second. Each workbook asks you to write the answer in your own words before it shows you one, then you mark yourself using TrackX's own language: blue for go, yellow for no go, grey for out of view.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <a class="card" href="fundamentals.html" id="card-fund">
+    <div class="card-top">
+      <h2>Fundamentals</h2>
+      <span class="count">0-50 certification &middot; software 3.0 &middot; 61 questions</span>
+    </div>
+    <p>How the system works and why it behaves the way it does. Components, calibration, snaps, homebase, the interface, the C-arm laser, registration, the chevron, and troubleshooting. Start here.</p>
+    <div class="bar"><span class="b-go" id="bar-go-fund"></span><span class="b-rev" id="bar-rev-fund"></span></div>
+    <div class="progress">
+      <span class="chip"><span class="dot go"></span>Go <b id="fund-go">0</b></span>
+      <span class="chip"><span class="dot review"></span>No go <b id="fund-review">0</b></span>
+      <span class="chip"><span class="dot oov"></span>Out of view <b id="fund-oov">61</b></span>
+      <span class="open">Open workbook &rarr;</span>
+    </div>
+  </a>
+
+  <a class="card" href="lateral.html" id="card-lat">
+    <div class="card-top">
+      <h2>Lateral LIF</h2>
+      <span class="count">Procedural training &middot; 56 questions</span>
+    </div>
+    <p>The lateral procedure end to end. Room setup, hardware kits by company, snap mounting and calibration, visualization behavior, the six steps, and the twelve-x-ray line up. Assumes fundamentals are done.</p>
+    <div class="bar"><span class="b-go" id="bar-go-lat"></span><span class="b-rev" id="bar-rev-lat"></span></div>
+    <div class="progress">
+      <span class="chip"><span class="dot go"></span>Go <b id="lat-go">0</b></span>
+      <span class="chip"><span class="dot review"></span>No go <b id="lat-review">0</b></span>
+      <span class="chip"><span class="dot oov"></span>Out of view <b id="lat-oov">56</b></span>
+      <span class="open">Open workbook &rarr;</span>
+    </div>
+  </a>
+
+  <div class="note">
+    <h3>Before you start</h3>
+    <ul>
+      <li>Answers save in <strong>this browser on this device</strong>. They are not sent anywhere and do not follow you to another computer.</li>
+      <li>Use <strong>Print</strong> inside a workbook to produce a completed copy for an evaluator. It expands every answer.</li>
+      <li>The <strong>Teach-back</strong> section at the end of each workbook has no model answers. Those prompts are for drafting your own talk track.</li>
+      <li>Nothing here replaces the surgical technique guides or the User Manual. When a workbook and a controlled document disagree, the controlled document wins.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  Built from the 0-50 Fundamentals deck, the TrackX User Manual (3-IFU-3029 Rev V), the Lateral LIF Surgical Technique (Rev G), and the Lateral Procedural Training deck.
+</footer>
+
+<script>
+  var BOOKS = [
+    { key:"trackx_workbook_v1", prefix:"fund", total:61 },
+    { key:"trackx_lateral_workbook_v1", prefix:"lat", total:56 }
+  ];
+  BOOKS.forEach(function(b){
+    var go = 0, review = 0;
+    try{
+      var raw = localStorage.getItem(b.key);
+      if(raw){
+        var marks = (JSON.parse(raw) || {}).marks || {};
+        Object.keys(marks).forEach(function(k){
+          if(marks[k] === "go") go++;
+          else if(marks[k] === "review") review++;
+        });
+      }
+    }catch(e){ /* storage unavailable, leave at zero */ }
+    if(go + review > b.total) { go = Math.min(go, b.total); review = Math.min(review, b.total - go); }
+    document.getElementById(b.prefix + "-go").textContent = go;
+    document.getElementById(b.prefix + "-review").textContent = review;
+    document.getElementById(b.prefix + "-oov").textContent = b.total - go - review;
+    document.getElementById("bar-go-" + b.prefix).style.width = (go / b.total * 100) + "%";
+    document.getElementById("bar-rev-" + b.prefix).style.width = (review / b.total * 100) + "%";
+  });
+</script>

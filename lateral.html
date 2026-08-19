@@ -1,0 +1,697 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrackX Lateral Workbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1F44;
+    --ink:#12181F;
+    --go:#1B7FD1;
+    --go-soft:#E4F0FA;
+    --nogo:#D6A016;
+    --nogo-soft:#FBF2DC;
+    --oov:#9AA5B1;
+    --oov-soft:#EEF1F4;
+    --paper:#F4F6F8;
+    --card:#FFFFFF;
+    --rule:#DDE3E9;
+    --muted:#5C6B7A;
+    --display:"Barlow Condensed",'Arial Narrow',Helvetica,sans-serif;
+    --body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--body);font-size:15px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- masthead ---------- */
+  .mast{background:var(--navy);color:#fff;padding:34px 24px 30px}
+  .mast-in{max-width:1180px;margin:0 auto}
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:#8FB6DE;margin:0 0 10px
+  }
+  .mast h1{
+    font-family:var(--display);font-weight:700;text-transform:uppercase;
+    letter-spacing:.02em;font-size:clamp(34px,5.5vw,54px);line-height:.95;margin:0 0 12px
+  }
+  .mast p{margin:0;max-width:62ch;color:#C9D9EA;font-size:15px}
+  .mast strong{color:#fff;font-weight:600}
+
+  /* ---------- sticky indicator bar ---------- */
+  .indicator{
+    position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)
+  }
+  .indicator-in{
+    max-width:1180px;margin:0 auto;padding:10px 24px;
+    display:flex;gap:18px;align-items:center;flex-wrap:wrap
+  }
+  .legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em}
+  .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .dot.go{background:var(--go)}
+  .dot.review{background:var(--nogo)}
+  .dot.oov{background:var(--oov)}
+  .chip b{font-weight:600;font-variant-numeric:tabular-nums}
+  .bar-actions{margin-left:auto;display:flex;gap:8px}
+  .btn{
+    font-family:var(--body);font-size:12.5px;font-weight:600;cursor:pointer;
+    border:1px solid var(--rule);background:#fff;color:var(--ink);
+    padding:7px 13px;border-radius:6px;transition:border-color .15s,background .15s
+  }
+  .btn:hover{border-color:var(--navy)}
+  .btn:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+  .btn.danger:hover{border-color:#B3402E;color:#B3402E}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 24px 90px;display:grid;grid-template-columns:236px 1fr;gap:40px}
+  nav.toc{position:sticky;top:66px;align-self:start;max-height:calc(100vh - 96px);overflow:auto}
+  nav.toc h2{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 12px
+  }
+  nav.toc a{
+    display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);
+    padding:6px 8px;border-radius:5px;font-size:13.5px;line-height:1.3
+  }
+  nav.toc a:hover{background:#fff}
+  nav.toc a.active{background:#fff;box-shadow:inset 2px 0 0 var(--navy)}
+  nav.toc .num{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:16px}
+  nav.toc .pips{margin-left:auto;display:flex;gap:2.5px;padding-top:4px}
+  nav.toc .pip{width:5px;height:5px;border-radius:50%;background:var(--oov)}
+  nav.toc .pip.go{background:var(--go)}
+  nav.toc .pip.review{background:var(--nogo)}
+
+  /* ---------- sections ---------- */
+  section{margin:0 0 46px;scroll-margin-top:88px}
+  .sec-head{display:flex;align-items:flex-start;gap:14px;margin:0 0 6px}
+  .sec-num{
+    font-family:var(--mono);font-size:12px;color:var(--go);padding-top:7px;letter-spacing:.05em
+  }
+  .sec-head h2{
+    font-family:var(--display);text-transform:uppercase;font-weight:700;letter-spacing:.015em;
+    font-size:30px;line-height:1;margin:0
+  }
+  .sec-lede{margin:0 0 18px 30px;color:var(--muted);max-width:70ch;font-size:14px}
+  .hotwords{margin:0 0 18px 30px;display:flex;gap:8px;flex-wrap:wrap}
+  .hot{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--navy);background:#E7ECF2;border-radius:3px;padding:4px 8px
+  }
+
+  /* ---------- question card ---------- */
+  .q{background:var(--card);border:1px solid var(--rule);border-radius:9px;padding:18px 20px;margin:0 0 14px}
+  .q-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+  .status{
+    flex:none;display:inline-flex;align-items:center;gap:6px;margin-top:2px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);background:var(--oov-soft);border-radius:99px;padding:3px 9px 3px 7px;white-space:nowrap
+  }
+  .q[data-mark="go"] .status{background:var(--go-soft);color:#0F5E9E}
+  .q[data-mark="review"] .status{background:var(--nogo-soft);color:#8A6408}
+  .prompt{margin:0;font-weight:600;font-size:15.5px;line-height:1.45}
+  .why{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+  textarea{
+    width:100%;min-height:84px;resize:vertical;font-family:var(--body);font-size:14.5px;
+    line-height:1.55;color:var(--ink);padding:11px 12px;border:1px solid var(--rule);
+    border-radius:7px;background:#FCFDFE
+  }
+  textarea:focus{outline:2px solid var(--go);outline-offset:0;border-color:transparent}
+  .q-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;align-items:center}
+  .mark{
+    font-family:var(--body);font-size:12.5px;font-weight:600;cursor:pointer;border-radius:6px;
+    padding:7px 12px;border:1px solid var(--rule);background:#fff;color:var(--muted)
+  }
+  .mark:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+  .mark.go[aria-pressed="true"]{background:var(--go);border-color:var(--go);color:#fff}
+  .mark.review[aria-pressed="true"]{background:var(--nogo);border-color:var(--nogo);color:#231A00}
+  .reveal{margin-left:auto}
+  .model{
+    display:none;margin-top:12px;padding:14px 16px;border-radius:7px;
+    background:#F7F9FB;border:1px solid var(--rule)
+  }
+  .q.open .model{display:block}
+  .model h4{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 8px;font-weight:600
+  }
+  .model ul{margin:0;padding-left:18px}
+  .model li{margin-bottom:5px}
+  .model li:last-child{margin-bottom:0}
+  .saved{font-family:var(--mono);font-size:10.5px;color:var(--oov);letter-spacing:.06em}
+
+  footer{max-width:1180px;margin:0 auto;padding:0 24px 60px;color:var(--muted);font-size:12.5px}
+
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr;gap:22px}
+    nav.toc{position:static;max-height:none;border-bottom:1px solid var(--rule);padding-bottom:14px}
+    nav.toc a{padding:5px 4px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+  @media print{
+    .indicator,nav.toc,.q-actions,.bar-actions{display:none!important}
+    body{background:#fff;font-size:11pt}
+    .wrap{display:block;padding:0;max-width:none}
+    .mast{background:#fff;color:#000;padding:0 0 12pt;border-bottom:2px solid #000}
+    .mast h1{font-size:26pt}.mast p{color:#333}.eyebrow{color:#666}
+    .q{break-inside:avoid;border:1px solid #bbb;margin-bottom:10pt}
+    .model{display:block!important;background:#fff}
+    textarea{border:1px solid #bbb;min-height:auto}
+    section{margin-bottom:18pt}
+  }
+</style>
+
+<header class="mast">
+  <div class="mast-in">
+    <p class="eyebrow">Lateral LIF &nbsp;/&nbsp; Procedural Training</p>
+    <h1>Lateral LIF Workbook</h1>
+    <p>Lateral is a procedure workbook, not a product overview. Answer in your own words before you look at anything else, because in a lateral case the questions come from a surgeon who is already mid-approach. Mark each answer using TrackX&rsquo;s own language: blue means you can teach it, yellow means there is an issue to fix, grey means you have not attempted it yet.</p>
+    <p style="margin-top:10px">Assumes you have completed the <strong>0-50 fundamentals</strong>. Nothing here re-teaches the chevron, the bullseye, or the color rule.</p>
+  </div>
+</header>
+
+<div class="indicator">
+  <div class="indicator-in">
+    <div class="legend">
+      <span class="chip"><span class="dot go"></span>GO <b id="c-go">0</b></span>
+      <span class="chip"><span class="dot review"></span>NO GO <b id="c-review">0</b></span>
+      <span class="chip"><span class="dot oov"></span>OUT OF VIEW <b id="c-oov">0</b></span>
+      <span class="chip saved" id="save-state"></span>
+    </div>
+    <div class="bar-actions">
+      <button class="btn" id="expand-all">Show all answers</button>
+      <button class="btn" id="print">Print</button>
+      <button class="btn danger" id="reset">Clear all</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Sections"><h2>Sections</h2><div id="toc"></div></nav>
+  <main id="main"></main>
+</div>
+
+<footer>
+  Built from the Lateral LIF Surgical Technique (Rev G), the Lateral Procedural Training deck, and the Lateral powered by TrackX deck (Jan 2025).
+  Answers save automatically in this browser. Use Print to hand a completed copy to your evaluator.
+</footer>
+
+<script>
+const SECTIONS = [
+  {
+    id:"why", title:"Why lateral with TrackX",
+    lede:"The lateral pitch is different from the general TrackX pitch. It is built on three named challenges and a specific body of study data. Know the numbers well enough to be questioned on them.",
+    hot:["Procedural","Retractor time","Radiation"],
+    qs:[
+      { id:"lw1",
+        q:"Name the three challenge categories in LLIF and the TrackX advantage that answers each.",
+        why:"This is the spine of the lateral pitch. Everything else hangs off it.",
+        model:["Procedural, covering anatomical obstacles, the MIS approach, and ergonomics. TrackX answer: plan trajectories and get biplanar tracking of every step.","Retractor time. TrackX answer: instant re-registration and fast calibration.","Radiation. TrackX answer: studies showing 70 percent or greater reduction."] },
+      { id:"lw2",
+        q:"Give the 2024 XLIF study: what kind of study was it, and what are its four headline results?",
+        model:["Multicenter, LLIF, 100 levels.","74 percent radiation reduction.","Saves over 33 x-rays per level.","Retractor time averaged 12.5 minutes.","60 percent more likely to stay under 20 minutes."] },
+      { id:"lw3",
+        q:"Give the three results from the 95-level x-ray tracking study.",
+        model:["Time efficient: 20 minutes skin to skin.","Radiation savings: 62 percent reduction.","Safety: zero abandoned cases.","Title reference: Safety, Time, and Radiation Exposure Required to Perform Lateral Interbody Fusion Using X-Ray Tracking, a study of 95 levels."] },
+      { id:"lw4",
+        q:"Name the two surgeon adoption stories, their institutions, and the numbers each produced.",
+        why:"A named surgeon at a named hospital lands harder than a pooled statistic.",
+        model:["Dr. Ashutosh Pradhan, St. Vincent's Riverside, Jacksonville FL, XLIF: 83 percent radiation reduction and 2.4 minutes shorter retractor time.","Dr. Justin Iorio, Crouse Health, Syracuse NY, PTP, over a 30 day adoption period: 11.33 average x-rays taken per level and a 96.4 percent decrease in surgeon dosimeter reading."] },
+      { id:"lw5",
+        q:"Run the competitor comparison. Four claims against them, four for TrackX.",
+        model:["Against competitors: limited full LLIF compatibility, still requires a C-arm, disc expansion causes inaccuracy, and spin plus registration time.","For TrackX: full LLIF workflow skin to skin, no added bulky equipment, re-registers anatomy every x-ray, and no spin with instant re-registration."] },
+      { id:"lw6",
+        q:"From the surgical technique guide: with little or no imaging, what four things is the surgeon able to do?",
+        model:["Perform skin marking.","Place the initial dilator.","For discectomy instruments and implants, know depth at all times crossing the disc space, and know rotation to avoid damaging the endplate.","For implants, ensure accurate and symmetrical placement."] }
+    ]
+  },
+  {
+    id:"anatomy", title:"Anatomy and imaging",
+    lede:"Lateral is an approach defined by what is in the way. The imaging requirement follows directly from it.",
+    hot:["Perfect AP","Perfect lateral"],
+    qs:[
+      { id:"la1",
+        q:"What are the key anatomical obstacles in LLIF, in both categories?",
+        model:["Nerves: the lumbar plexus and the psoas.","Bones: the crest and the ribs."] },
+      { id:"la2",
+        q:"TrackX is fluoro-based. State the two consequences of that for lateral imaging.",
+        model:["Tracking is only as good as the images taken.","Anatomy must be centered and clear at every level, which is what perfect AP and perfect lateral mean in this context."] },
+      { id:"la3",
+        q:"An instrument bends against the crest or rib cage. What part of the tracking information becomes unreliable, and what stays trustworthy?",
+        why:"Answer this wrong in the room and you either lose credibility or you mislead a surgeon.",
+        model:["The cranial and caudal position shifts. The tracking may show the instrument in an adjacent vertebral body.","Depth across the vertebral body and rotational information are still highly accurate.","The coaching point: ignore the cranial and caudal position, track the depth."] }
+    ]
+  },
+  {
+    id:"setup", title:"Room setup",
+    lede:"Lateral has its own calibration, camera, and software configuration. These are not the defaults from the general in-service.",
+    hot:["AP and lateral only","Foot of bed, midline","A-arm toward the head"],
+    qs:[
+      { id:"ls1",
+        q:"Which C-arm calibration poses do you take for a lateral case, and what are the two exceptions that add a pose?",
+        model:["Calibrate AP and lateral poses only.","Add a third pose at 30 degrees Ferguson off AP toward the head if the procedure includes posterior fixation at L5 or below.","Add a 30 degree rainbow pose if the case is prone lateral."] },
+      { id:"ls2",
+        q:"Where does the camera go for lateral, and what changes for prone lateral?",
+        model:["Foot of the bed, midline, 6.5 feet high. Height varies with patient table height.","For prone lateral, move the camera 1 foot off midline toward the operative side."] },
+      { id:"ls3",
+        q:"Where is the A-arm mounted and why?",
+        model:["Toward the head of the bed, away from the camera and the operative space.","This avoids line of sight issues between the camera and the surgical field."] },
+      { id:"ls4",
+        q:"List the software settings for a lateral case.",
+        model:["Enable Lateral/AP mode.","Aqua to 2.5 cm Laser, Green to Neuro Dilator, Orange to Straight Disc Prep.","Leave all other settings as defaults or surgeon preference."] },
+      { id:"ls5",
+        q:"What does Axial Angle do, and what do 0 degrees and 90 degrees mean?",
+        model:["Axial Angle (L) or (R) turns on a live axial angle next to all instruments in the left or right x-ray view.","0 degrees is vertical relative to the floor. 90 degrees is horizontal relative to the floor."] }
+    ]
+  },
+  {
+    id:"kits", title:"Snaps and hardware kits",
+    lede:"The arrays are universal out of the box. The assignments are not arbitrary.",
+    hot:["Repeatability","5L / Flex-8 / Flex-25"],
+    qs:[
+      { id:"lk1",
+        q:"Insight arrays are universal. So why does every surgical technique assign specific arrays to specific instruments?",
+        model:["To ensure repeatability. Standard TrackX surgical techniques fix the assignment so every case, every rep, and every scrub tech sets up the same way."] },
+      { id:"lk2",
+        q:"Build the NuVasive XLIF kit from memory: instrument, base, array.",
+        model:["Home Base: 5L plus Aqua on the PSIS pin.","Initial dilator: 5L plus Green.","Retractor: not currently trackable.","Cobb, then implant inserter: Flex-25 plus Orange, using the Cobb base if available.","Box cutters and trials: Flex-8 plus Green, only compatible with a fully stainless steel T-handle.","The non-sterile TrackX pointer uses a 5L plus an array."] },
+      { id:"lk3",
+        q:"Which kit is the exception on the retractor, and what does it use?",
+        model:["ATEC PTP. The retractor uses the Access-LR1 base with the Access Calibration Cup.","For NuVasive XLIF, ATEC LLIF, SeaSpine LLIF, and DePuy LLIF, the retractor is not currently trackable."] },
+      { id:"lk4",
+        q:"Which two kits use a different base for the initial dilator, and what is it?",
+        model:["SeaSpine LLIF and DePuy LLIF / prone lateral both use 6.5L plus Green for the initial dilator.","NuVasive XLIF and ATEC use 5L plus Green."] },
+      { id:"lk5",
+        q:"What is specific about the DePuy LLIF and prone lateral kit?",
+        model:["Cobb, box cutters, and trials all run on a 5L plus Orange.","For a high-BMI patient, swap the 5L for a Flex-8.","The implant inserter uses Flex-8 plus Orange."] }
+    ]
+  },
+  {
+    id:"mounting", title:"Snap mounting",
+    lede:"Every mounting instruction in the technique guide is solving for one of two things: line of sight, or knowing which way the working end is pointing.",
+    hot:["Align to the blade","Array up"],
+    qs:[
+      { id:"lm1",
+        q:"Across every instrument in the guide, what are the recurring mounting rules?",
+        why:"If you can state the pattern, you can mount a snap on an instrument the guide does not cover.",
+        model:["Align the array to the blade of the instrument, or to the anterior side of the implant, or to the neuromonitoring electrode.","Point the array up, away from the tip and away from the patient, so the snap faces the camera and not the surgeon.","Mount high enough to stay visible and to stay clear of the retractor.","Never mount the Home Base snap before the pin has been malleted in."] },
+      { id:"lm2",
+        q:"Home Base snap: where does it mount, which way does it point, and what is the timing rule?",
+        model:["Do not mount the snap until the pin has been malleted into the patient.","Mount at the top of the pin.","Point the snap up.","Align the snap directly anteriorly, so the arrays face the camera."] },
+      { id:"lm3",
+        q:"Initial dilator: state the three mounting rules and the reason behind each.",
+        model:["Mount the snap above the neuromonitoring ring, on the metal band where the neuromonitoring clip attaches.","Point the array up, away from the tip, to avoid tangling with the neuromonitoring wire.","Align the array to the isolated electrode at the distal tip, so the snap points away from the surgeon, line of sight is maintained while traversing the psoas, and the direction of neuromonitoring can be confirmed."] },
+      { id:"lm4",
+        q:"Cobb: where does the snap mount and what does that placement buy you?",
+        model:["About 1 inch from the top of the instrument handle, as high as possible.","Array up, facing away from the patient, aligned to the blade.","This keeps the snap visible while working on both the superior and inferior endplates."] },
+      { id:"lm5",
+        q:"T-handle instruments, meaning box cutter, trial, and PEEK cage. Where does the snap go, and why not on the working shaft?",
+        model:["On the lowest portion of the T-handle, array pointed up to avoid hitting the retractor, aligned to the blade.","Keeping it off the working shaft lets the snap sit higher and gives the surgeon greater access through the retractor."] },
+      { id:"lm6",
+        q:"Inserter for a titanium cage: state the timing note and the mounting rules.",
+        model:["Mount the snap to the inserter after the Cobb has been used.","Just above the spinning tightener, below the T-handle attachment point.","Array up, aligned to the anterior side of the implant, so it points away from the surgeon during implantation."] }
+    ]
+  },
+  {
+    id:"calibration", title:"Snap calibration",
+    lede:"Two techniques, and one hard limit on what the system can track at all.",
+    hot:["Cup vs platform","Straight only"],
+    qs:[
+      { id:"lc1",
+        q:"Which lateral instruments are cup calibrated and which are platform calibrated? Describe the platform technique precisely.",
+        model:["Cup calibrate the initial dilator, centering the tip of the dilator in the cup of the calibrator.","Platform calibrate the first discectomy instrument, such as the Cobb, and the second, such as the box cutter.","On the platform, the tip must be flush with the platform and the wide edge, meaning the blade, oriented horizontally."] },
+      { id:"lc2",
+        q:"What can TrackX not track, and what is the nuance for instruments like the Cobb or the push pull?",
+        model:["TrackX only tracks straight instruments. Angled instrumentation is not supported.","Some disc prep instruments, including the Cobb and the push pull or triangular curette, have slightly angled tips. Their visualizations sit slightly off up or down, but remain correctly aligned to the tip of the instrument."] }
+    ]
+  },
+  {
+    id:"viz", title:"Visualizations",
+    lede:"The universal versus custom distinction drives what you can verify and what you have to reset before every case. This is the most technical section, and the one most reps skip.",
+    hot:["Universal vs custom","Stickiness","In-line thickening"],
+    qs:[
+      { id:"lv1",
+        q:"Compare universal and custom visualizations across three attributes: pencil mode, tracking mode, and stickiness.",
+        why:"The third attribute is an operational trap, not a spec.",
+        model:["Universal: pencil plus tip measurements in pencil mode; ghost, chevron, and tip measurements in tracking mode; saved across computer restarts.","Custom: a custom instrument shape in both pencil and tracking mode; must be re-selected before every case.","Universal covers Laser and Dots. Custom covers Tap, Screw, Dilator, Retractor, Disc Prep, and Cage."] },
+      { id:"lv2",
+        q:"Which visualizations give you a chevron, and what does that mean for how you verify accuracy during disc prep?",
+        model:["Chevron when registered: Laser, Dots, and Disc Prep Spheres. Disc Prep Arc shows the arc instead of a chevron.","Never a chevron: Tap, Screw, Neuro Dilator, all Retractor options, Straight and Angled Disc Prep, and Cage.","So accuracy verification happens earlier, with a universal visualization such as the pointer on Laser, before you switch to a custom shape for the working instrument."] },
+      { id:"lv3",
+        q:"What is the bubble level, when does it appear, and what does in-line thickening tell you?",
+        model:["The bubble level appears when the instrument is within 5 degrees, on Laser, Dots, and Disc Prep Spheres. On the 22 mm retractor ring it is always shown.","In-line thickening happens within 0.5 degrees. That is how you know the instrument is truly in line with the disc rather than close.","On the Neuro Dilator, the cannula becomes visible and thickens within 0.5 degrees."] },
+      { id:"lv4",
+        q:"Laser at 2.5 cm versus 5 cm: give diameter, length, and markings for each.",
+        model:["2.5 cm: 2 mm diameter, 200 mm long, markings every 25 mm with labels at 5, 10, 15, and 20 cm.","5 cm: 1 mm diameter, 200 mm long, markings every 50 mm with no labels."] },
+      { id:"lv5",
+        q:"Describe the Neuro Dilator visualization and the one marking that matters for orientation.",
+        model:["A cannulated initial dilator, 6 mm diameter, 200 mm long.","Markings are the same as pencil, plus a vertical dark band that aligns to the array.","Ghost appears when registered. The cannula becomes visible and thickens within 0.5 degrees when in line."] },
+      { id:"lv6",
+        q:"Straight Disc Prep: give the box dimensions and the markings, then say what those markings are used for.",
+        model:["Box 60 mm long, 22 mm wide, 2 mm tall, on a shaft 150 mm long and 4 mm in diameter.","Dark bands at 40, 45, 55, and 60 mm, with a white band at 50 mm.","Those bands let the surgeon measure cage length well before the cage is needed."] },
+      { id:"lv7",
+        q:"Cage versus Cage plus Inserter: what is the difference and when do you use each?",
+        model:["Cage: a hollow box with a shaft, 22 mm wide, 4 mm tall, length matching the selection from 40 to 60 mm, with dark bands at the front, midline, and back.","Cage plus Inserter: the same box projected past the calibrated tip. Use it when the inserter was calibrated before the cage was attached."] }
+    ]
+  },
+  {
+    id:"sixsteps", title:"The six steps and the x-ray line up",
+    lede:"Twelve x-rays, and every one of them does two jobs.",
+    hot:["Confirm, then use"],
+    qs:[
+      { id:"lx1",
+        q:"Name the six steps of lateral in order.",
+        model:["1. Patient positioning and skin marking. 2. Home Base. 3. Dilator. 4. Retractor. 5. Disc prep. 6. Implantation."] },
+      { id:"lx2",
+        q:"Write out the numbered x-ray line up with what each image confirms.",
+        why:"Twelve numbered images, plus the positioning images before them.",
+        model:["Home Base: 1 lateral to set Home Base, 2 AP to set Home Base.","Dilator: 3 lateral to confirm location on the disc, 4 AP to confirm docked on the disc.","Retractor: 5 lateral to confirm centered over the disc, 6 AP to confirm docked on the disc.","Disc prep: 7 AP to confirm the Cobb at full depth, 8 AP to confirm the box cutter at full depth, 9 AP to confirm trial placement, 10 lateral to confirm trial placement.","Implantation: 11 AP to confirm final placement, 12 lateral to confirm final placement.","Before these, patient positioning and skin marking takes lateral, AP, lateral."] },
+      { id:"lx3",
+        q:"State the pattern that makes the line up work. What are the two jobs each x-ray does?",
+        why:"This is the single idea behind the whole workflow.",
+        model:["Each x-ray confirms the step just completed and registers the image used to track the next step.","Confirm patient positioning, then use it for skin marking. Confirm Home Base, then use it for the initial dilator. Confirm the dilator, then use it for the retractor. Confirm the retractor, then use it for disc prep. Confirm the disc prep instrument at full depth, then use it for the next instrument or the cage. Confirm final cage placement."] }
+    ]
+  },
+  {
+    id:"steps13", title:"Steps 1 to 3",
+    lede:"Positioning and skin marking, Home Base, and the dilator.",
+    hot:["Chevron before draping","New lateral before the dilator"],
+    qs:[
+      { id:"s1a",
+        q:"Step 1 value adds, and the critical check that must happen before draping.",
+        model:["Value adds: get perfect AP and lateral images in as little as three x-rays, and perform all standard skin marking.","Critical: check chevron accuracy in both cross-table AP and lateral prior to draping the patient.","Once an adequate AP is found, take an AP of the pointer to check the chevron. Once an adequate lateral is found, take a lateral of the pointer to check the chevron. Then mark the skin incision per standard technique."] },
+      { id:"s2a",
+        q:"Walk through Home Base placement, step by step.",
+        model:["Place the perc pin on the skin above the iliac crest.","Angle the pin 45 degrees anteriorly.","Tilt the pin slightly toward the head.","Mallet the pin securely into bone.","Attach the 5L plus Aqua to the perc pin.","Set the snap as Home Base."] },
+      { id:"s2b",
+        q:"Give the four Home Base reminders, including pin lengths and what happens after it is set.",
+        model:["Home Base must be used.","Optimal perc pin length is 150 mm, but 100 mm is acceptable.","Plan the pin position and angle with the surgeon, using Camera View and Camera Image to confirm line of sight.","New x-rays must be taken once the Home Base snap is set."] },
+      { id:"s2c",
+        q:"Why is Home Base mandatory in lateral when it is optional elsewhere?",
+        model:["The patient will shift during the surgery.","Home Base keeps tracking accurate when the patient, the bed, or the camera moves.","It maintains tracking after a bed raise or rotation, which is essential in prone lateral."] },
+      { id:"s3a",
+        q:"Why must a new lateral x-ray be taken before tracking the initial dilator?",
+        why:"Two separate reasons, both of which invalidate everything shot earlier.",
+        model:["Every image acquired pre-sterile is outdated because Home Base was set after them, and because the patient shifted while the sterile field was prepped."] },
+      { id:"s3b",
+        q:"Walk through the dilator sequence, and name the two gotchas from the reminders.",
+        model:["Lay the tip of the dilator over the center of the disc marked by the skin marking. Use the bullseye to center the C-arm over the incision. Move the dilator over the adjacent vertebral body and take a lateral to confirm tracking accuracy. Insert into the skin incision, advance toward the disc space, dock on the disc and align until the visualization thickens. Take a confirmation lateral, then a confirmation AP. Remove the snap and proceed with subsequent dilation and retractor placement.","Gotcha one: initial dilators bend when fighting soft tissue and bone. Relax before trusting the tracking information.","Gotcha two: some initial dilators, including the ATEC dilator, are invisible on x-ray. A k-wire must be inserted flush with the tip to make it visible."] }
+    ]
+  },
+  {
+    id:"steps46", title:"Steps 4 to 6",
+    lede:"Retractor, disc prep, and implantation.",
+    hot:["Down the tube","90/90","Wide edge"],
+    qs:[
+      { id:"s4a",
+        q:"Retractor: what are the value adds, and what is the trackability situation across the kits?",
+        model:["Value adds: align a perfect down-the-tube trajectory, and monitor blade position throughout the discectomy.","Not currently trackable for NuVasive XLIF, ATEC LLIF, SeaSpine, and DePuy.","ATEC PTP is trackable using the Access-LR1 base and the Access Calibration Cup."] },
+      { id:"s5a",
+        q:"Disc prep value adds. Three of them.",
+        model:["Know the depth and rotation of the instrument.","Monitor the 90/90 trajectory across the disc.","Measure cage length well before it is needed."] },
+      { id:"s5b",
+        q:"The Cobb is advanced to the distal end of the retractor and the wide edge of the Disc Prep visualization is visible. What does that tell you, and what does the surgeon do?",
+        why:"This is the single most useful read on the screen during disc prep.",
+        model:["Wide edge visible means the instrument is not in line with the disc.","The surgeon adjusts the orientation of the blade until the wide edge is no longer visible, which means it is perfectly in line with the disc space."] },
+      { id:"s5c",
+        q:"Walk through the disc prep sequence, including the one settings change partway through.",
+        model:["Insert the Cobb through the retractor and pause before entering the disc space to check blade orientation.","Adjust the blade to be in line with the disc space, then advance across the disc.","Take an x-ray to confirm depth prior to popping the contralateral annulus, then pop it and continue with disc prep.","Prior to using the T-handle, set the GREEN array visualization to Straight Disc Prep.","Track subsequent discectomy instruments and trials across the disc space, advance to full depth, and take AP confirmation x-rays at full depth as necessary."] },
+      { id:"s6a",
+        q:"Implantation: walk through the steps and give the alignment check on the final image.",
+        model:["Remove the Flex-25 plus Orange snap from the Cobb and mount it to the inserter.","Select the Cage visualization at the correct length.","Advance the cage across the disc space until it is centered.","Take confirmation x-rays in AP and lateral.","The snap must be aligned to the anterior side of the implant. On the final image, the vertical bar must be aligned to the center of the spinous process."] }
+    ]
+  },
+  {
+    id:"reminders", title:"Pre-op reminders and takeaways",
+    lede:"Five reminders that belong in the pre-op conversation, not the intraoperative one.",
+    hot:["Ask before the case"],
+    qs:[
+      { id:"lr1",
+        q:"List the five pre-op key reminders.",
+        model:["Review with the surgeon which discectomy instruments to track.","Always use Home Base, because of patient shift.","Always mount the A-arm toward the patient's head, away from the camera.","Always align snaps to the blade of instruments.","When instruments bend in the disc space, ignore the cranial and caudal position and track only the depth."] },
+      { id:"lr2",
+        q:"State the two key takeaways for lateral.",
+        model:["TrackX cuts radiation by two-thirds without sacrificing time.","TrackX provides live tracking at every key step in the lateral procedure."] }
+    ]
+  },
+  {
+    id:"teachback", title:"Teach-back",
+    lede:"No model answers. These are yours.",
+    hot:["Your talk track"],
+    qs:[
+      { id:"lt1", draft:true, q:"Write your 60-second lateral opener for a surgeon who already does XLIF without navigation." },
+      { id:"lt2", draft:true, q:"Write the pre-op call script: what do you confirm with the surgeon before a first lateral case, and what does each answer change about your setup?" },
+      { id:"lt3", draft:true, q:"Write out the hardware kit for your primary lateral account from memory, then check it against the appendix and note what you missed." },
+      { id:"lt4", draft:true, q:"A surgeon sees the instrument tracking into the adjacent vertebral body while it is bending against the crest. Write what you say, in the moment, without undermining their confidence in the system." },
+      { id:"lt5", draft:true, q:"Write the 12-x-ray line up from memory, then check it and note anything out of order." },
+      { id:"lt6", draft:true, q:"Which section is still yellow for you, and what is your plan to turn it blue before your first lateral case?" }
+    ]
+  }
+];
+
+/* ---------------- state ---------------- */
+const KEY = "trackx_lateral_workbook_v1";
+let state = { answers:{}, marks:{} };
+let saveTimer = null;
+const el = id => document.getElementById(id);
+
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      state.answers = parsed.answers || {};
+      state.marks = parsed.marks || {};
+    }
+  }catch(e){ /* nothing saved yet, or storage blocked */ }
+}
+function queueSave(){
+  el('save-state').textContent = 'saving';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{
+      localStorage.setItem(KEY, JSON.stringify(state));
+      el('save-state').textContent = 'saved on this device';
+    }catch(e){ el('save-state').textContent = 'could not save'; }
+  }, 500);
+}
+
+/* ---------------- render ---------------- */
+function markOf(id){ return state.marks[id] || "oov"; }
+
+function buildQuestion(q){
+  const card = document.createElement("article");
+  card.className = "q";
+  card.dataset.mark = markOf(q.id);
+  card.id = "q-" + q.id;
+
+  const head = document.createElement("div");
+  head.className = "q-head";
+  const status = document.createElement("span");
+  status.className = "status";
+  const dot = document.createElement("span");
+  dot.className = "dot " + (markOf(q.id) === "oov" ? "oov" : markOf(q.id));
+  const label = document.createElement("span");
+  status.append(dot, label);
+  const body = document.createElement("div");
+  const prompt = document.createElement("p");
+  prompt.className = "prompt";
+  prompt.textContent = q.q;
+  body.append(prompt);
+  if(q.why){
+    const why = document.createElement("p");
+    why.className = "why";
+    why.textContent = q.why;
+    body.append(why);
+  }
+  head.append(status, body);
+
+  const ta = document.createElement("textarea");
+  ta.value = state.answers[q.id] || "";
+  ta.placeholder = q.draft ? "Draft it here." : "Answer in your own words first.";
+  ta.setAttribute("aria-label", q.q);
+  ta.addEventListener("input", () => {
+    state.answers[q.id] = ta.value;
+    queueSave();
+  });
+
+  const actions = document.createElement("div");
+  actions.className = "q-actions";
+  const go = document.createElement("button");
+  go.className = "mark go"; go.type = "button"; go.textContent = "I can teach this";
+  const rev = document.createElement("button");
+  rev.className = "mark review"; rev.type = "button"; rev.textContent = "Needs review";
+
+  function paint(){
+    const m = markOf(q.id);
+    card.dataset.mark = m;
+    go.setAttribute("aria-pressed", m === "go");
+    rev.setAttribute("aria-pressed", m === "review");
+    dot.className = "dot " + (m === "oov" ? "oov" : m);
+    label.textContent = m === "go" ? "Go" : m === "review" ? "No go" : "Out of view";
+    updateCounts();
+  }
+  function toggle(v){
+    state.marks[q.id] = (state.marks[q.id] === v) ? undefined : v;
+    if(!state.marks[q.id]) delete state.marks[q.id];
+    paint(); queueSave();
+  }
+  go.addEventListener("click", ()=>toggle("go"));
+  rev.addEventListener("click", ()=>toggle("review"));
+  actions.append(go, rev);
+
+  if(!q.draft){
+    const reveal = document.createElement("button");
+    reveal.className = "btn reveal"; reveal.type = "button";
+    reveal.textContent = "Compare with model answer";
+    reveal.addEventListener("click", ()=>{
+      const open = card.classList.toggle("open");
+      reveal.textContent = open ? "Hide model answer" : "Compare with model answer";
+    });
+    actions.append(reveal);
+
+    const model = document.createElement("div");
+    model.className = "model";
+    const h4 = document.createElement("h4");
+    h4.textContent = "Model answer";
+    const ul = document.createElement("ul");
+    q.model.forEach(m => {
+      const li = document.createElement("li");
+      li.textContent = m;
+      ul.append(li);
+    });
+    model.append(h4, ul);
+    card.append(head, ta, actions, model);
+  } else {
+    card.append(head, ta, actions);
+  }
+  paint();
+  return card;
+}
+
+function render(){
+  const main = el("main"), toc = el("toc");
+  SECTIONS.forEach((s, i) => {
+    const sec = document.createElement("section");
+    sec.id = s.id;
+    const head = document.createElement("div");
+    head.className = "sec-head";
+    const num = document.createElement("span");
+    num.className = "sec-num";
+    num.textContent = String(i + 1).padStart(2, "0");
+    const h2 = document.createElement("h2");
+    h2.textContent = s.title;
+    head.append(num, h2);
+    sec.append(head);
+
+    const lede = document.createElement("p");
+    lede.className = "sec-lede";
+    lede.textContent = s.lede;
+    sec.append(lede);
+
+    if(s.hot && s.hot.length){
+      const hw = document.createElement("div");
+      hw.className = "hotwords";
+      s.hot.forEach(h => {
+        const t = document.createElement("span");
+        t.className = "hot"; t.textContent = h;
+        hw.append(t);
+      });
+      sec.append(hw);
+    }
+    s.qs.forEach(q => sec.append(buildQuestion(q)));
+    main.append(sec);
+
+    const a = document.createElement("a");
+    a.href = "#" + s.id;
+    a.dataset.sec = s.id;
+    const n = document.createElement("span");
+    n.className = "num"; n.textContent = String(i + 1).padStart(2, "0");
+    const t = document.createElement("span");
+    t.textContent = s.title;
+    const pips = document.createElement("span");
+    pips.className = "pips";
+    s.qs.forEach(q => {
+      const p = document.createElement("span");
+      p.className = "pip"; p.dataset.q = q.id;
+      pips.append(p);
+    });
+    a.append(n, t, pips);
+    toc.append(a);
+  });
+}
+
+function updateCounts(){
+  let go = 0, review = 0, oov = 0;
+  SECTIONS.forEach(s => s.qs.forEach(q => {
+    const m = markOf(q.id);
+    if(m === "go") go++; else if(m === "review") review++; else oov++;
+    const pip = document.querySelector('.pip[data-q="' + q.id + '"]');
+    if(pip) pip.className = "pip" + (m === "oov" ? "" : " " + m);
+  }));
+  el("c-go").textContent = go;
+  el("c-review").textContent = review;
+  el("c-oov").textContent = oov;
+}
+
+/* ---------------- controls ---------------- */
+function wireControls(){
+  const expand = el("expand-all");
+  expand.addEventListener("click", () => {
+    const cards = [...document.querySelectorAll(".q")].filter(c => c.querySelector(".model"));
+    const anyClosed = cards.some(c => !c.classList.contains("open"));
+    cards.forEach(c => {
+      c.classList.toggle("open", anyClosed);
+      const b = c.querySelector(".reveal");
+      if(b) b.textContent = anyClosed ? "Hide model answer" : "Compare with model answer";
+    });
+    expand.textContent = anyClosed ? "Hide all answers" : "Show all answers";
+  });
+
+  el("print").addEventListener("click", () => window.print());
+
+  el("reset").addEventListener("click", () => {
+    if(!confirm("Clear every answer and mark in this workbook?")) return;
+    state = { answers:{}, marks:{} };
+    document.querySelectorAll("textarea").forEach(t => t.value = "");
+    document.querySelectorAll(".q").forEach(c => {
+      c.dataset.mark = "oov";
+      c.classList.remove("open");
+      const s = c.querySelector(".status");
+      s.querySelector(".dot").className = "dot oov";
+      s.querySelector("span:last-child").textContent = "Out of view";
+      c.querySelectorAll(".mark").forEach(m => m.setAttribute("aria-pressed", "false"));
+      const b = c.querySelector(".reveal");
+      if(b) b.textContent = "Compare with model answer";
+    });
+    updateCounts();
+    queueSave();
+  });
+
+  const links = [...document.querySelectorAll("nav.toc a")];
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        links.forEach(l => l.classList.toggle("active", l.dataset.sec === e.target.id));
+      }
+    });
+  }, { rootMargin: "-90px 0px -70% 0px" });
+  document.querySelectorAll("section").forEach(s => obs.observe(s));
+}
+
+(function init(){
+  load();
+  render();
+  wireControls();
+  updateCounts();
+  el('save-state').textContent = 'saved on this device';
+})();
+</script>

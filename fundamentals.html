@@ -1,0 +1,726 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrackX 0-50 Workbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1F44;
+    --ink:#12181F;
+    --go:#1B7FD1;
+    --go-soft:#E4F0FA;
+    --nogo:#D6A016;
+    --nogo-soft:#FBF2DC;
+    --oov:#9AA5B1;
+    --oov-soft:#EEF1F4;
+    --paper:#F4F6F8;
+    --card:#FFFFFF;
+    --rule:#DDE3E9;
+    --muted:#5C6B7A;
+    --display:"Barlow Condensed",'Arial Narrow',Helvetica,sans-serif;
+    --body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--body);font-size:15px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- masthead ---------- */
+  .mast{background:var(--navy);color:#fff;padding:34px 24px 30px}
+  .mast-in{max-width:1180px;margin:0 auto}
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:#8FB6DE;margin:0 0 10px
+  }
+  .mast h1{
+    font-family:var(--display);font-weight:700;text-transform:uppercase;
+    letter-spacing:.02em;font-size:clamp(34px,5.5vw,54px);line-height:.95;margin:0 0 12px
+  }
+  .mast p{margin:0;max-width:62ch;color:#C9D9EA;font-size:15px}
+  .mast strong{color:#fff;font-weight:600}
+
+  /* ---------- sticky indicator bar ---------- */
+  .indicator{
+    position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)
+  }
+  .indicator-in{
+    max-width:1180px;margin:0 auto;padding:10px 24px;
+    display:flex;gap:18px;align-items:center;flex-wrap:wrap
+  }
+  .legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em}
+  .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .dot.go{background:var(--go)}
+  .dot.review{background:var(--nogo)}
+  .dot.oov{background:var(--oov)}
+  .chip b{font-weight:600;font-variant-numeric:tabular-nums}
+  .bar-actions{margin-left:auto;display:flex;gap:8px}
+  .btn{
+    font-family:var(--body);font-size:12.5px;font-weight:600;cursor:pointer;
+    border:1px solid var(--rule);background:#fff;color:var(--ink);
+    padding:7px 13px;border-radius:6px;transition:border-color .15s,background .15s
+  }
+  .btn:hover{border-color:var(--navy)}
+  .btn:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+  .btn.danger:hover{border-color:#B3402E;color:#B3402E}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 24px 90px;display:grid;grid-template-columns:236px 1fr;gap:40px}
+  nav.toc{position:sticky;top:66px;align-self:start;max-height:calc(100vh - 96px);overflow:auto}
+  nav.toc h2{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 12px
+  }
+  nav.toc a{
+    display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink);
+    padding:6px 8px;border-radius:5px;font-size:13.5px;line-height:1.3
+  }
+  nav.toc a:hover{background:#fff}
+  nav.toc a.active{background:#fff;box-shadow:inset 2px 0 0 var(--navy)}
+  nav.toc .num{font-family:var(--mono);font-size:11px;color:var(--muted);flex:none;width:16px}
+  nav.toc .pips{margin-left:auto;display:flex;gap:2.5px;padding-top:4px}
+  nav.toc .pip{width:5px;height:5px;border-radius:50%;background:var(--oov)}
+  nav.toc .pip.go{background:var(--go)}
+  nav.toc .pip.review{background:var(--nogo)}
+
+  /* ---------- sections ---------- */
+  section{margin:0 0 46px;scroll-margin-top:88px}
+  .sec-head{display:flex;align-items:flex-start;gap:14px;margin:0 0 6px}
+  .sec-num{
+    font-family:var(--mono);font-size:12px;color:var(--go);padding-top:7px;letter-spacing:.05em
+  }
+  .sec-head h2{
+    font-family:var(--display);text-transform:uppercase;font-weight:700;letter-spacing:.015em;
+    font-size:30px;line-height:1;margin:0
+  }
+  .sec-lede{margin:0 0 18px 30px;color:var(--muted);max-width:70ch;font-size:14px}
+  .hotwords{margin:0 0 18px 30px;display:flex;gap:8px;flex-wrap:wrap}
+  .hot{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--navy);background:#E7ECF2;border-radius:3px;padding:4px 8px
+  }
+
+  /* ---------- question card ---------- */
+  .q{background:var(--card);border:1px solid var(--rule);border-radius:9px;padding:18px 20px;margin:0 0 14px}
+  .q-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+  .status{
+    flex:none;display:inline-flex;align-items:center;gap:6px;margin-top:2px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);background:var(--oov-soft);border-radius:99px;padding:3px 9px 3px 7px;white-space:nowrap
+  }
+  .q[data-mark="go"] .status{background:var(--go-soft);color:#0F5E9E}
+  .q[data-mark="review"] .status{background:var(--nogo-soft);color:#8A6408}
+  .prompt{margin:0;font-weight:600;font-size:15.5px;line-height:1.45}
+  .why{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+  textarea{
+    width:100%;min-height:84px;resize:vertical;font-family:var(--body);font-size:14.5px;
+    line-height:1.55;color:var(--ink);padding:11px 12px;border:1px solid var(--rule);
+    border-radius:7px;background:#FCFDFE
+  }
+  textarea:focus{outline:2px solid var(--go);outline-offset:0;border-color:transparent}
+  .q-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px;align-items:center}
+  .mark{
+    font-family:var(--body);font-size:12.5px;font-weight:600;cursor:pointer;border-radius:6px;
+    padding:7px 12px;border:1px solid var(--rule);background:#fff;color:var(--muted)
+  }
+  .mark:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+  .mark.go[aria-pressed="true"]{background:var(--go);border-color:var(--go);color:#fff}
+  .mark.review[aria-pressed="true"]{background:var(--nogo);border-color:var(--nogo);color:#231A00}
+  .reveal{margin-left:auto}
+  .model{
+    display:none;margin-top:12px;padding:14px 16px;border-radius:7px;
+    background:#F7F9FB;border:1px solid var(--rule)
+  }
+  .q.open .model{display:block}
+  .model h4{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 8px;font-weight:600
+  }
+  .model ul{margin:0;padding-left:18px}
+  .model li{margin-bottom:5px}
+  .model li:last-child{margin-bottom:0}
+  .saved{font-family:var(--mono);font-size:10.5px;color:var(--oov);letter-spacing:.06em}
+
+  footer{max-width:1180px;margin:0 auto;padding:0 24px 60px;color:var(--muted);font-size:12.5px}
+
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr;gap:22px}
+    nav.toc{position:static;max-height:none;border-bottom:1px solid var(--rule);padding-bottom:14px}
+    nav.toc a{padding:5px 4px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+  @media print{
+    .indicator,nav.toc,.q-actions,.bar-actions{display:none!important}
+    body{background:#fff;font-size:11pt}
+    .wrap{display:block;padding:0;max-width:none}
+    .mast{background:#fff;color:#000;padding:0 0 12pt;border-bottom:2px solid #000}
+    .mast h1{font-size:26pt}.mast p{color:#333}.eyebrow{color:#666}
+    .q{break-inside:avoid;border:1px solid #bbb;margin-bottom:10pt}
+    .model{display:block!important;background:#fff}
+    textarea{border:1px solid #bbb;min-height:auto}
+    section{margin-bottom:18pt}
+  }
+</style>
+
+<header class="mast">
+  <div class="mast-in">
+    <p class="eyebrow">Software version 3.0 &nbsp;/&nbsp; 0-50 Certification</p>
+    <h1>TrackX Fundamentals Workbook</h1>
+    <p>Answer in your own words before you look at anything else. The goal is not to recite the deck &mdash; it is to be able to explain <strong>why</strong> the system behaves the way it does when a surgeon interrupts you mid-sentence. Mark each answer using TrackX&rsquo;s own language: blue means you can teach it, yellow means there is an issue to fix, grey means you have not attempted it yet.</p>
+  </div>
+</header>
+
+<div class="indicator">
+  <div class="indicator-in">
+    <div class="legend">
+      <span class="chip"><span class="dot go"></span>GO <b id="c-go">0</b></span>
+      <span class="chip"><span class="dot review"></span>NO GO <b id="c-review">0</b></span>
+      <span class="chip"><span class="dot oov"></span>OUT OF VIEW <b id="c-oov">0</b></span>
+      <span class="chip saved" id="save-state"></span>
+    </div>
+    <div class="bar-actions">
+      <button class="btn" id="expand-all">Show all answers</button>
+      <button class="btn" id="print">Print</button>
+      <button class="btn danger" id="reset">Clear all</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Sections"><h2>Sections</h2><div id="toc"></div></nav>
+  <main id="main"></main>
+</div>
+
+<footer>
+  Companion to the 0-50 Fundamentals deck, the Basic TrackX Checkoff, and the TrackX User Manual (3-IFU-3029 Rev V).
+  Answers save automatically in this browser. Use Print to hand a completed copy to your evaluator.
+</footer>
+
+<script>
+const SECTIONS = [
+  {
+    id:"why", title:"Why TrackX",
+    lede:"Salesmanship is scored separately. Start here, because everything else is easier to teach once the customer has a reason to care.",
+    hot:["Virtual live fluoroscopy","Verifies and re-registers"],
+    qs:[
+      { id:"why1",
+        q:"A surgeon tells you radiation is just part of the job. What do you say, and which three numbers do you have ready?",
+        why:"Practice the response, not the statistic.",
+        model:["4x lifetime increased cancer risk in physicians.","50% rate of cataracts in physicians.","2% lifetime increased cancer risk in patients, and it compounds with every procedure they have.","The framing that lands: everyone in the room is exposed, not only the patient."] },
+      { id:"why2",
+        q:"Only about 11% of spine surgeons worldwide use navigation routinely. What three barriers do they cite, and what is TrackX's answer to each?",
+        model:["Cost, ease of use, and integration into the surgical workflow.","TrackX answers those with an affordable, intuitive system that runs on the C-arm already in the room, using a small disposable Snap, a camera, a Collar, a Cap, and a cart."] },
+      { id:"why3",
+        q:"Define TrackX in one sentence without using the word navigation.",
+        model:["Virtual live fluoroscopy: take every critical x-ray you need while knowing where your instruments are at all times."] },
+      { id:"why4",
+        q:"Why is \u201cevery image both verifies and re-registers the system\u201d the most important sentence in the pitch? What would be true if it were not?",
+        why:"This is the mechanism behind three of the six key takeaways.",
+        model:["Each x-ray updates where the anatomy is, the same way a new spin updates a 3D navigation system. Accuracy is refreshed rather than decaying from an initial registration.","It is why \u201cif anything moves, x-ray\u201d and \u201cwhen in doubt, x-ray\u201d are safe advice instead of an admission of failure.","If it were not true, any patient or table movement would silently degrade accuracy for the rest of the case."] },
+      { id:"why5",
+        q:"Walk through the pedicle targeting comparison. How many x-rays each way, and what is the second benefit beyond dose?",
+        model:["Conventional fluoro takes roughly 10 x-rays to reach a starting point.","TrackX takes one x-ray to register and one to confirm.","The second benefit is time: you reach the starting point faster, which is where the 24 minutes per procedure comes from."] }
+    ]
+  },
+  {
+    id:"components", title:"Components",
+    lede:"Name every part correctly. Sloppy terminology is the fastest way to lose a room of people who name instruments for a living.",
+    hot:["6 C's","Glyph bars","BBs"],
+    qs:[
+      { id:"cmp1",
+        q:"List the 6 C's and one thing that is specific to each.",
+        model:["Cap: source side of the C-arm, contains the BBs.","Collar: detector side, contains the glyph bars.","Camera: standard NDI camera on its own cart, with the scrub screen mounted above it.","Cables: three connections.","Computer: cart and monitors where the x-rays are displayed.","Calibrate: done before cases each day, using x-rays of air."] },
+      { id:"cmp2",
+        q:"Glyph bars and BBs: which component holds each, how does each appear on the x-ray, and what job does each do?",
+        why:"Reps often mix these two up under pressure.",
+        model:["Glyph bars are in the Collar and appear as groups of bars. They give the orientation of the image.","BBs are in the Cap and appear as triplets of dots. They are needed for calibration accuracy."] },
+      { id:"cmp3",
+        q:"A site has a 9 inch round II and a 31 cm flat panel. Name everything that changes between the two setups.",
+        why:"If you can answer this, you understand the hardware rather than one install.",
+        model:["Collar and Cap size: 9 in or 12 in round versus 21 cm or 31 cm flat panel.","Video path: round II uses port 2 on the C-arm into the round BNC on the frame grabber. Flat panel uses either Display Port on the C-arm into the HDMI frame grabber.","Flat panel also requires enabling video output on the C-arm: Setup, Utilities, Display Video Output, tap each x-ray image until it is outlined with a dotted yellow line, Apply, OK, Exit, Exit.","Distortion plate is required on the round II and not applicable to flat panel.","Calibration criteria differ: round II needs at least 5 sets of glyph bars and 4 triplets of Cap BBs; flat panel needs at least 2 sets of glyph bar rings and 2 triplets of Cap BBs."] },
+      { id:"cmp4",
+        q:"Match each base family to what it is for, and give its range where there is one.",
+        model:["Insight: universal solution for cylindrical instruments, 2 mm to 8 mm. Bases 2L, 3.5L, 5L, 6.5L.","Flex: larger and powered instrumentation, 8 mm to 100 mm. Flex 8 and Flex 25.","Vision: instrument-specific.","Revolve: NavLock.","Disc Prep base: discectomy instrumentation.","Arrays are Aqua, Green, Orange, and Violet, plus the ATEC retractor array."] },
+      { id:"cmp5",
+        q:"Why does the TrackX cart plug into a wall outlet and never a power strip, and what is the isolation transformer for?",
+        model:["The cart requires a 15 or 20 amp wall outlet. A surge protector or power strip is not acceptable.","Every component on the cart plugs into the isolation transformer, and only the transformer plugs into the wall.","Also keep the cart and cables away from the bovie; electrical interference causes problems."] }
+    ]
+  },
+  {
+    id:"startup", title:"Startup and profiles",
+    lede:"New in 3.0. Expect to be asked what a profile actually changes.",
+    hot:["Select profile to start","Rep / Surgeon / Scrub"],
+    qs:[
+      { id:"st1",
+        q:"You select a surgeon profile at startup. Name everything it loads.",
+        model:["C-arm calibration poses, snap visualizations, x-ray views, image brightness and contrast, and display layouts.","If no profile is selected the system loads default settings."] },
+      { id:"st2",
+        q:"A hospital IT lead asks whether profiles contain patient information and where they live. Answer them.",
+        model:["Profiles do not contain patient data and are stored locally on the system.","They can be exported and imported by USB from the About menu."] },
+      { id:"st3",
+        q:"Name the three screens, who uses each, and what is deliberately kept off the surgeon screen.",
+        why:"The exclusion is the point, not the list.",
+        model:["Rep Screen: the rear touch screen, full control, and the only place the settings panel appears.","Surgeon Screen: the front monitor. Live tracking, bullseye, C-arm indicator.","Scrub Screen: above the camera. Snap calibration and snap or camera warnings.","X-rays on the surgeon screen are never obstructed by overlays, camera feeds, or software settings. A connected boom monitor defaults to the Surgeon Screen."] }
+    ]
+  },
+  {
+    id:"carmcal", title:"C-arm calibration",
+    lede:"The section with the most rules. For each rule, be able to say what breaks if it is ignored.",
+    hot:["Air only","No drape","Pose layout"],
+    qs:[
+      { id:"cc1",
+        q:"Why do you x-ray air and not anatomy or the bed?",
+        model:["Calibration needs the glyph bars and Cap BBs read cleanly around the perimeter of the image. Anatomy or the bed obscures them.","This is also why magnification, zoom, and collimation are not permitted during calibration."] },
+      { id:"cc2",
+        q:"Why must calibration happen before draping, and what do you do when a pose is needed mid-case?",
+        model:["The camera has to see the Collar without a drape over it. Do not calibrate the C-arm with a drape applied.","Mid-case, open Settings, C-arm Calibration, add the pose, then press Complete to exit. The sterile drape must be removed first."] },
+      { id:"cc3",
+        q:"Fill in the success criteria. Round II: ___ sets of glyph bars and ___ triplets of Cap BBs. Flat panel: ___ sets of glyph bar rings and ___ triplets of Cap BBs. What two conditions apply to the Collar and Cap themselves?",
+        model:["Round II: at least 5 sets of glyph bars and at least 4 triplets of Cap BBs.","Flat panel: at least 2 sets of glyph bar rings and at least 2 triplets of Cap BBs.","The Collar must be in view and not moving, and the Cap must be in view and not moving.","On a 9 in or 12 in C-arm the distortion plate must also be mounted and detected."] },
+      { id:"cc4",
+        q:"Describe the pose layout as if the surgeon has never seen it: what the panel represents, what each color means, and what Head Left and Head Right change.",
+        model:["The right panel is a top-down view of the operating table divided into 10 pose boxes.","Gold: a pose selected from the profile or manually, not yet calibrated. Grey: not required. Blue outline: the pose the C-arm is in right now. Green: passed. Green with black stripes: passed in a previous case. Red: failed attempt.","Head Left or Head Right sets the patient position to match the actual room setup, so the preselected poses are anatomically correct.","The Ferguson marker and the Rainbow marker show the live C-arm angles."] },
+      { id:"cc5",
+        q:"A calibration x-ray comes back FAIL. Where is the reason, and name the five reasons you might read plus the one that is not a failure at all.",
+        model:["The reason is always displayed under the x-ray.","C-arm is blocked, distortion plate not found, C-arm moving during x-ray, glyph bars not found, Cap BBs not found.","OUT OF POSE is different: the x-ray was taken outside the 10 poses in the layout.","If image quality caused it, adjust brightness or exposure on the C-arm workstation. Recommended technique is roughly 50 kVp and 1 mAs."] },
+      { id:"cc6",
+        q:"Case 1 ran with the C-arm coming in from the patient's left. Case 2 is the same C-arm and the same camera position, but it now comes in from the right. Start or Resume? Explain.",
+        why:"Reps get this one wrong by focusing on the C-arm instead of the Collar.",
+        model:["No or Unsure. A different side of the Collar is being seen, so a full calibration is required.","Yes is only correct when the same side of the Collar is seen and the same C-arm is used.","The other two reasons to answer No or Unsure: no calibration was performed that day, or a different C-arm is being used."] },
+      { id:"cc7",
+        q:"You press Yes to resume. What do you see, and what are your two options from there?",
+        model:["Previously calibrated poses appear green with black stripes.","Add poses by taking more calibration x-rays, or press Complete to continue."] }
+    ]
+  },
+  {
+    id:"snapcal", title:"Instrument calibration",
+    lede:"Three techniques, one rule that applies to all of them.",
+    hot:["Both sides","Digital Mirror"],
+    qs:[
+      { id:"sc1",
+        q:"What two things does the system learn during instrument calibration, and why can the Snap go almost anywhere on the shaft?",
+        model:["Where the Snap is, and where the tip of the instrument is in relation to the Snap.","Because that relationship is measured at calibration, the Snap can be placed anywhere it fits on a rigid straight instrument."] },
+      { id:"sc2",
+        q:"Match the technique to the instrument: sharp tip, blunt tip, retractor.",
+        model:["Sharp tip (jamshidi, pointer, dilator): fully seat the tip in the calibrator cup.","Blunt tip (cobb, trial, box cutter): seat the shaft between the clips and hold the tip flat and flush on the platform.","Retractor: place the calibrator cup on the tips of the blades, then seat the calibrator into the hole at the bottom of the cup."] },
+      { id:"sc3",
+        q:"Why must both sides of the array be calibrated, and what does the system do to tell you only one side is done?",
+        model:["The camera has to recognize the Snap from either side during the case.","Hold the instrument so the camera sees both the calibrator and the Snap, wait for the beep, then rotate 180 degrees.","\u201cCalibrate other side of [COLOR]\u201d appears when only one side has been calibrated. \u201cPlease calibrate [COLOR]\u201d means the Snap is uncalibrated entirely."] },
+      { id:"sc4",
+        q:"What is Digital Mirror, and what problem does it solve for the scrub tech?",
+        model:["The scrub screen view is mirrored, so a Snap held too far left appears on the left of the screen and the tech can self-correct naturally.","It is also available in settings on the Rep Screen.","The scrub screen only shows Digital Mirror, Camera Image when toggled, calibration banners, and camera disconnected warnings."] },
+      { id:"sc5",
+        q:"The case has not started and no Snaps are in view yet, but the surgeon wants visualizations preset. How do you do it?",
+        model:["Settings, Show Snaps. This displays all possible Snaps so visualizations can be set before they are visible to the camera.","Each instrument's visualization is set individually by tapping its icon in the snap list."] }
+    ]
+  },
+  {
+    id:"homebase", title:"Homebase",
+    lede:"The most common place reps give a memorized answer that falls apart under a follow-up question.",
+    hot:["Patient array","Relax and x-ray"],
+    qs:[
+      { id:"hb1",
+        q:"Without homebase, what is the reference point, and what three things must not move after an x-ray?",
+        model:["The camera is the reference point.","Do not move the camera, the patient's bed, or the patient's anatomy.","If any of them move, take one new x-ray in each view."] },
+      { id:"hb2",
+        q:"TrackX warns you about one of those three and is blind to the other two. Which is which, and why does that distinction matter more than the rule itself?",
+        why:"This is the reasoning behind \u201crelax and x-ray.\u201d",
+        model:["TrackX detects camera movement and tells you. It is blind to the bed and the anatomy moving.","So the two failures you will never be warned about are exactly the ones that happen constantly: table adjustments and the anatomy shifting under pressure from an instrument.","That is why you coach the surgeon to relax off the instrument and then look at the screen, or relax and then x-ray, so the anatomy returns to where it was registered."] },
+      { id:"hb3",
+        q:"Name the case types where you would recommend homebase, and say what homebase buys you.",
+        model:["Heavy malleting, significant table movement, integrated screws, and PTP or lateral cases.","It gives freedom to move the camera and the bed, and it accounts for patient shift."] },
+      { id:"hb4",
+        q:"Give a case where you would not use homebase, and be honest about the trade-off.",
+        model:["Simpler cases such as endoscopic or SI fusion, where the benefit does not justify an extra incision for the pin.","The trade-off is that the camera, bed, and anatomy all become fixed once you start imaging."] },
+      { id:"hb5",
+        q:"Walk through setting homebase, and state what disables tracking along the way.",
+        model:["Place a pin rigidly into anatomy and attach a Snap to it.","Choose that array in the Home Base dropdown in settings. It can be changed before or during a session.","X-ray to set Home Base. Tracking is disabled until that x-ray is taken.","Tracking is also disabled if Home Base is blocked during an x-ray, and any time Home Base shifts relative to the anatomy a new x-ray is required."] }
+    ]
+  },
+  {
+    id:"camera", title:"Camera positioning",
+    lede:"Two minutes of setup that prevents an hour of line-of-sight troubleshooting.",
+    hot:["Snap trick","6 feet"],
+    qs:[
+      { id:"cam1",
+        q:"Give the starting numbers for camera placement and the viewing volume, then say why they are only a starting point.",
+        model:["Generally about 6 feet from the operative site and about 6 feet high.","Viewing volume is roughly 3 to 12 feet, with about 6.5 feet as the sweet spot.","It is procedure and room specific, so confirm with the surgeon before the case. What matters is unobstructed line of sight to the Collar and the surgical field."] },
+      { id:"cam2",
+        q:"Explain the Snap trick and what it tells you before a single x-ray is taken.",
+        model:["Move a non-sterile Snap through the operative area and the planned C-arm positions.","If it stays in view throughout, the camera covers the case. If it drops out, you have found a line-of-sight problem while it is still free to fix.","Camera View shows the viewing volume, with the grey box marking maximum distance."] }
+    ]
+  },
+  {
+    id:"modes", title:"The two modes",
+    lede:"If you can explain why tracking mode beats plus or minus 2 mm, you can explain TrackX.",
+    hot:["Pencil","Ghost","Isolation"],
+    qs:[
+      { id:"md1",
+        q:"Pencil mode versus tracking mode: what is on the screen in each, and what is the accuracy of each?",
+        model:["Pencil mode is a virtual 3D representation of the calibrated instrument, accurate to plus or minus 2 mm, the same standard as other navigation systems.","Tracking mode isolates the actual instrument out of the x-ray image, the ghost, and moves it in real time. It resembles live fluoroscopy and the tip is the tip."] },
+      { id:"md2",
+        q:"Why is tracking mode more accurate than plus or minus 2 mm? Answer with the mechanism, not the claim.",
+        model:["It is not a rendering of a model instrument. It is the instrument's own image, cropped out of a real x-ray, so there is no error between the rendered tip and the true tip."] },
+      { id:"md3",
+        q:"State exactly what has to be true to move from pencil mode to tracking mode.",
+        model:["One x-ray taken with the calibrated instrument still and inside a blue bullseye, on a portal that can track."] }
+    ]
+  },
+  {
+    id:"ui", title:"User interface",
+    lede:"Take a lap around the screen. Every corner has a job and a color.",
+    hot:["Go / No go / Out of view","Corners"],
+    qs:[
+      { id:"ui1",
+        q:"Write the color rule and what each of the three colors means.",
+        model:["Blue: go, ready to track. Yellow: there is an issue, fix it first. Grey: out of view of the camera.","If it is yellow or grey, do not x-ray."] },
+      { id:"ui2",
+        q:"Snap list, upper left. Name the four states and how you would fix each of the two that are problems.",
+        model:["In view: the name appears in the Snap color. Out of view: the name turns grey.","Partially blocked: one marker is obstructed by blood, fluid, or an object. A partially blocked marker appears in the list and the Snap shows grey on the scrub screen. Clean or unblock the marker.","Two of the same color in view: a red border appears and tracking is disabled, because each color carries its own calibration. Remove one of them from the camera's view."] },
+      { id:"ui3",
+        q:"C-arm indicator, lower left. Name the states, then answer this: during the case, does the camera need to see the Cap, the Collar, or both, and why?",
+        model:["Blue: in view and calibrated. Yellow: an uncalibrated pose. Yellow arrows: the C-arm is moving. Grey: not in view.","The Collar must be visible at the moment the x-ray is taken. That is how the system knows where the x-ray came from, which is what lets it overlay the instrument on the image. The Cap is not required after calibration.","The indicator also shows the Ferguson and rainbow angles of the last x-ray, and the angle marker turns green when the C-arm returns to that angle."] },
+      { id:"ui4",
+        q:"Bullseye. What is it for, and list the reasons it turns yellow.",
+        model:["It is the C-arm viewfinder: it shows where a tracked instrument will land in the next x-ray, so the C-arm technologist can center on the target without spending a shot.","Yellow means something is moving or blocked: C-arm blocked, C-arm moving, C-arm pose not calibrated, homebase blocked, homebase moving, instrument moving.","Grey means the Snap is not under the C-arm."] },
+      { id:"ui5",
+        q:"A portal has a yellow halo. Where do you look first, and what are the possible reasons?",
+        model:["The reason is always displayed directly below that x-ray.","C-arm was blocked, C-arm was moving, camera moved, homebase was blocked, homebase was moving, or homebase images have not been set.","Blue halo means tracking, yellow halo means no tracking. The active portal is identified by white text below the image."] }
+    ]
+  },
+  {
+    id:"laser", title:"C-arm laser",
+    lede:"New in 3.0, and the replacement for the old three-image workflow.",
+    hot:["Crosshair and line","Wag / Ferguson"],
+    qs:[
+      { id:"ls1",
+        q:"The laser shows two things. Name both and say what each is used for.",
+        model:["A red crosshair used to center anatomy.","A red line showing the angle of the C-arm, used to set the proper wag or Ferguson.","Which view shows the crosshair and which shows the line depends on the C-arm position. They swap when the C-arm moves to the opposite position."] },
+      { id:"ls2",
+        q:"How do you activate the laser, and what are its two limits?",
+        model:["Take two x-rays that can be tracked, one AP and one lateral, both with blue halos.","Only available in AP/Lateral view. Not supported in Dual View."] },
+      { id:"ls3",
+        q:"You want cleaner endplates on the lateral. Which view do you read, and what do you adjust? Then answer the same for a cleaner AP.",
+        why:"Reps reverse these two constantly.",
+        model:["For a cleaner lateral: read the line in the AP view and adjust the C-arm wag until it runs straight across the operative disc space.","For a cleaner AP: read the line in the lateral view and adjust the Ferguson angle until it lines up with the disc space.","Note the angle on the C-arm indicator and repeat for each level."] },
+      { id:"ls4",
+        q:"Explain in one sentence why the laser reduces radiation, given that it does not change a single exposure setting.",
+        model:["You see every correction before spending the x-ray, instead of shooting repeatedly to find the angle. Fewer images, less time to a clean anatomic view."] }
+    ]
+  },
+  {
+    id:"registration", title:"Registration",
+    lede:"TrackX is only as good as the image it is given. Every rule here comes from how isolation works.",
+    hot:["Good registration is key"],
+    qs:[
+      { id:"rg1",
+        q:"Complete the chain: good anatomic x-ray equals ___ equals ___. What does every x-ray register?",
+        model:["Good anatomic x-ray equals good registration equals good tracking.","Every x-ray registers both the anatomy and the instrument location."] },
+      { id:"rg2",
+        q:"State the three instrument registration rules, then explain the mechanism behind the first one.",
+        why:"The mechanism is the whole reason the rule exists.",
+        model:["Do not register near metal or dense bone. Avoid registering over the area of interest. Do not move the instrument during the x-ray.","Isolation works by cropping the dark pixels of the instrument out of the light background. If you register over a screw, the cropped screw can travel around with the ghost."] },
+      { id:"rg3",
+        q:"On the screen an instrument looks like it is through the L5 pedicle, but the L5 endplates on that image are poor while L4 is clean. What do you do and why?",
+        model:["Take a corrected image of L5 rather than trusting the current one. Adjust the Ferguson angle for that level.","On a clean L5 image the same instrument, which never moved, can show as sitting on the lateral border rather than through the pedicle.","The tracking was never wrong; the registration image was."] }
+    ]
+  },
+  {
+    id:"chevron", title:"Chevron and the Big 3",
+    lede:"The accuracy tool. Know the fix for each cause, not just the list.",
+    hot:["On the tip, operate","Big 3"],
+    qs:[
+      { id:"ch1",
+        q:"What does the chevron represent, and what is the decision rule?",
+        model:["It is TrackX's accuracy tool: the calculated position of the calibrated tip, 4 mm wide, and the point of tip rotation.","Chevron on or next to the tip means tracking is accurate. Operate. Off the tip means stop and check the Big 3."] },
+      { id:"ch2",
+        q:"Name the Big 3 and the fix for each.",
+        model:["The Snap shifted up or down the shaft: recalibrate the instrument.","The instrument is bent or bending: relax pressure and take a new image. If permanently bent, recalibrate or replace it.","Drape interference: smooth the drape taut over the lenses and re-image."] },
+      { id:"ch3",
+        q:"The chevron is sitting where it should be, but tracking still looks off. Name three causes.",
+        why:"This is the question that separates a memorized list from understanding.",
+        model:["The anatomy shifted since the last x-ray.","Homebase moved.","Temporary movement of the patient at the time of the x-ray.","All three are movement problems, not calibration problems, so the fix is a new x-ray rather than recalibrating."] }
+    ]
+  },
+  {
+    id:"trouble", title:"Troubleshooting",
+    lede:"Scenarios. Answer each as you would in the room, in order of what you touch first.",
+    hot:["Read the text box","Least to most disruptive"],
+    qs:[
+      { id:"tb1",
+        q:"State the two principles that govern every troubleshooting decision.",
+        model:["Take a lap around the screen first. The system usually tells you what is wrong.","Work from the least disruptive fix to the most: smooth a drape before you swap C-arms or reboot the system."] },
+      { id:"tb2",
+        q:"An instrument is flickering on screen mid-case. Walk through what you check.",
+        model:["Look at the snap list state: grey, partially blocked, or a red border for two of the same color.","Line of sight to the array: drape, hands, the C-arm itself, or the array leaving the camera's viewing volume.","A wet or bloody marker, or a partially blocked Snap.","Recalibrate the array if the Snap has shifted."] },
+      { id:"tb3",
+        q:"No image is coming through from the C-arm. List your checks in order.",
+        model:["The C-arm indicator shows a disconnected icon when TrackX cannot connect.","Check the video cable at both the C-arm and TrackX and inspect for damage.","Confirm the correct port: port 2 on 9900/9800, or either Display Port on the GE flat panel. Inspect the port.","Confirm the video output settings were applied on the GE flat panel.","Confirm the correct frame grabber is installed for that C-arm type, which matters at sites running both round and flat panel."] },
+      { id:"tb4",
+        q:"Distinguish camera moved from camera sagged. What does each mean and what do you do?",
+        model:["Camera moved: the camera has moved and tracking is disabled. Take a new x-ray in each view, or set a Home Base Snap so camera movement is permitted.","Camera sagged: a small movement was detected, typically a loose clamp. Tighten it.","Camera interference is a third message: the camera is seeing reflective IR interference."] },
+      { id:"tb5",
+        q:"Something went wrong intraoperatively and support wants to review it. What do you do, and what are the conditions that require you to stop and call support instead?",
+        model:["Export sessions from the About menu to a TrackX configured USB drive, choosing the appropriate duration.","Stop and call support for: system crash errors, damaged Collar or Cap arrays, and missing glyph bars or BBs.","Do not use the Collar if any array is damaged, and do not use a Snap whose sterile packaging is damaged or open."] }
+    ]
+  },
+  {
+    id:"teachback", title:"Teach-back",
+    lede:"No model answers here. These are yours, and they are what the evaluator is actually listening for.",
+    hot:["One hour","Your talk track"],
+    qs:[
+      { id:"tk1", draft:true, q:"Write your 60-second opener, from the handshake to the first probing question." },
+      { id:"tk2", draft:true, q:"Write the three questions you ask a surgeon before their first case, and what you do differently depending on each answer." },
+      { id:"tk3", draft:true, q:"Explain the chevron to a scrub tech in one sentence." },
+      { id:"tk4", draft:true, q:"A surgeon asks how this is different from a robot. Write your answer." },
+      { id:"tk5", draft:true, q:"Write the six key takeaways from memory, then check them against the deck and note anything you missed." },
+      { id:"tk6", draft:true, q:"Which section of this workbook is still yellow for you, and what is your plan to turn it blue before the assessment?" }
+    ]
+  }
+];
+
+/* ---------------- state ---------------- */
+const KEY = "trackx_workbook_v1";
+let state = { answers:{}, marks:{} };
+let saveTimer = null;
+const el = id => document.getElementById(id);
+
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      state.answers = parsed.answers || {};
+      state.marks = parsed.marks || {};
+    }
+  }catch(e){ /* nothing saved yet, or storage blocked */ }
+}
+function queueSave(){
+  el('save-state').textContent = 'saving';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{
+      localStorage.setItem(KEY, JSON.stringify(state));
+      el('save-state').textContent = 'saved on this device';
+    }catch(e){ el('save-state').textContent = 'could not save'; }
+  }, 500);
+}
+
+/* ---------------- render ---------------- */
+function markOf(id){ return state.marks[id] || "oov"; }
+
+function buildQuestion(q){
+  const card = document.createElement("article");
+  card.className = "q";
+  card.dataset.mark = markOf(q.id);
+  card.id = "q-" + q.id;
+
+  const head = document.createElement("div");
+  head.className = "q-head";
+  const status = document.createElement("span");
+  status.className = "status";
+  const dot = document.createElement("span");
+  dot.className = "dot " + (markOf(q.id) === "oov" ? "oov" : markOf(q.id));
+  const label = document.createElement("span");
+  status.append(dot, label);
+  const body = document.createElement("div");
+  const prompt = document.createElement("p");
+  prompt.className = "prompt";
+  prompt.textContent = q.q;
+  body.append(prompt);
+  if(q.why){
+    const why = document.createElement("p");
+    why.className = "why";
+    why.textContent = q.why;
+    body.append(why);
+  }
+  head.append(status, body);
+
+  const ta = document.createElement("textarea");
+  ta.value = state.answers[q.id] || "";
+  ta.placeholder = q.draft ? "Draft it here." : "Answer in your own words first.";
+  ta.setAttribute("aria-label", q.q);
+  ta.addEventListener("input", () => {
+    state.answers[q.id] = ta.value;
+    queueSave();
+  });
+
+  const actions = document.createElement("div");
+  actions.className = "q-actions";
+  const go = document.createElement("button");
+  go.className = "mark go"; go.type = "button"; go.textContent = "I can teach this";
+  const rev = document.createElement("button");
+  rev.className = "mark review"; rev.type = "button"; rev.textContent = "Needs review";
+
+  function paint(){
+    const m = markOf(q.id);
+    card.dataset.mark = m;
+    go.setAttribute("aria-pressed", m === "go");
+    rev.setAttribute("aria-pressed", m === "review");
+    dot.className = "dot " + (m === "oov" ? "oov" : m);
+    label.textContent = m === "go" ? "Go" : m === "review" ? "No go" : "Out of view";
+    updateCounts();
+  }
+  function toggle(v){
+    state.marks[q.id] = (state.marks[q.id] === v) ? undefined : v;
+    if(!state.marks[q.id]) delete state.marks[q.id];
+    paint(); queueSave();
+  }
+  go.addEventListener("click", ()=>toggle("go"));
+  rev.addEventListener("click", ()=>toggle("review"));
+  actions.append(go, rev);
+
+  if(!q.draft){
+    const reveal = document.createElement("button");
+    reveal.className = "btn reveal"; reveal.type = "button";
+    reveal.textContent = "Compare with model answer";
+    reveal.addEventListener("click", ()=>{
+      const open = card.classList.toggle("open");
+      reveal.textContent = open ? "Hide model answer" : "Compare with model answer";
+    });
+    actions.append(reveal);
+
+    const model = document.createElement("div");
+    model.className = "model";
+    const h4 = document.createElement("h4");
+    h4.textContent = "Model answer";
+    const ul = document.createElement("ul");
+    q.model.forEach(m => {
+      const li = document.createElement("li");
+      li.textContent = m;
+      ul.append(li);
+    });
+    model.append(h4, ul);
+    card.append(head, ta, actions, model);
+  } else {
+    card.append(head, ta, actions);
+  }
+  paint();
+  return card;
+}
+
+function render(){
+  const main = el("main"), toc = el("toc");
+  SECTIONS.forEach((s, i) => {
+    const sec = document.createElement("section");
+    sec.id = s.id;
+    const head = document.createElement("div");
+    head.className = "sec-head";
+    const num = document.createElement("span");
+    num.className = "sec-num";
+    num.textContent = String(i + 1).padStart(2, "0");
+    const h2 = document.createElement("h2");
+    h2.textContent = s.title;
+    head.append(num, h2);
+    sec.append(head);
+
+    const lede = document.createElement("p");
+    lede.className = "sec-lede";
+    lede.textContent = s.lede;
+    sec.append(lede);
+
+    if(s.hot && s.hot.length){
+      const hw = document.createElement("div");
+      hw.className = "hotwords";
+      s.hot.forEach(h => {
+        const t = document.createElement("span");
+        t.className = "hot"; t.textContent = h;
+        hw.append(t);
+      });
+      sec.append(hw);
+    }
+    s.qs.forEach(q => sec.append(buildQuestion(q)));
+    main.append(sec);
+
+    const a = document.createElement("a");
+    a.href = "#" + s.id;
+    a.dataset.sec = s.id;
+    const n = document.createElement("span");
+    n.className = "num"; n.textContent = String(i + 1).padStart(2, "0");
+    const t = document.createElement("span");
+    t.textContent = s.title;
+    const pips = document.createElement("span");
+    pips.className = "pips";
+    s.qs.forEach(q => {
+      const p = document.createElement("span");
+      p.className = "pip"; p.dataset.q = q.id;
+      pips.append(p);
+    });
+    a.append(n, t, pips);
+    toc.append(a);
+  });
+}
+
+function updateCounts(){
+  let go = 0, review = 0, oov = 0;
+  SECTIONS.forEach(s => s.qs.forEach(q => {
+    const m = markOf(q.id);
+    if(m === "go") go++; else if(m === "review") review++; else oov++;
+    const pip = document.querySelector('.pip[data-q="' + q.id + '"]');
+    if(pip) pip.className = "pip" + (m === "oov" ? "" : " " + m);
+  }));
+  el("c-go").textContent = go;
+  el("c-review").textContent = review;
+  el("c-oov").textContent = oov;
+}
+
+/* ---------------- controls ---------------- */
+function wireControls(){
+  const expand = el("expand-all");
+  expand.addEventListener("click", () => {
+    const cards = [...document.querySelectorAll(".q")].filter(c => c.querySelector(".model"));
+    const anyClosed = cards.some(c => !c.classList.contains("open"));
+    cards.forEach(c => {
+      c.classList.toggle("open", anyClosed);
+      const b = c.querySelector(".reveal");
+      if(b) b.textContent = anyClosed ? "Hide model answer" : "Compare with model answer";
+    });
+    expand.textContent = anyClosed ? "Hide all answers" : "Show all answers";
+  });
+
+  el("print").addEventListener("click", () => window.print());
+
+  el("reset").addEventListener("click", () => {
+    if(!confirm("Clear every answer and mark in this workbook?")) return;
+    state = { answers:{}, marks:{} };
+    document.querySelectorAll("textarea").forEach(t => t.value = "");
+    document.querySelectorAll(".q").forEach(c => {
+      c.dataset.mark = "oov";
+      c.classList.remove("open");
+      const s = c.querySelector(".status");
+      s.querySelector(".dot").className = "dot oov";
+      s.querySelector("span:last-child").textContent = "Out of view";
+      c.querySelectorAll(".mark").forEach(m => m.setAttribute("aria-pressed", "false"));
+      const b = c.querySelector(".reveal");
+      if(b) b.textContent = "Compare with model answer";
+    });
+    updateCounts();
+    queueSave();
+  });
+
+  const links = [...document.querySelectorAll("nav.toc a")];
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        links.forEach(l => l.classList.toggle("active", l.dataset.sec === e.target.id));
+      }
+    });
+  }, { rootMargin: "-90px 0px -70% 0px" });
+  document.querySelectorAll("section").forEach(s => obs.observe(s));
+}
+
+(function init(){
+  load();
+  render();
+  wireControls();
+  updateCounts();
+  el('save-state').textContent = 'saved on this device';
+})();
+</script>
